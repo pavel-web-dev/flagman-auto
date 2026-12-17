@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ФЛАГМАН — Автосервис, шиномонтаж и мойка в Пограничном</title>
+<style>
+:root{--bg:#0f1115;--card:#181b22;--soft:#20252f;--text:#f3f4f6;--muted:#9ca3af;--acc:#f59e0b;--acc2:#d97706;--bdr:#2a303c}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{background:rgba(15,17,21,.95);border-bottom:1px solid var(--bdr);position:sticky;top:0;z-index:10}
+.nav{display:flex;justify-content:space-between;align-items:center;height:68px}
+.logo{font-size:21px;font-weight:800;letter-spacing:1.5px}.logo span{color:var(--acc)}
+.btn{display:inline-block;background:var(--acc);color:#111;text-decoration:none;padding:12px 22px;border-radius:11px;font-weight:700;border:none;cursor:pointer;font-size:15px}
+.btn:hover{background:var(--acc2)}.btn2{background:transparent;color:var(--text);border:1px solid var(--bdr)}
+.hero{padding:48px 0;display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center}
+.tag{display:inline-block;background:rgba(245,158,11,.14);color:var(--acc);padding:6px 14px;border-radius:99px;font-size:13px;font-weight:600;margin-bottom:14px;border:1px solid rgba(245,158,11,.3)}
+h1{font-size:38px;line-height:1.15;margin-bottom:16px}.sub{color:var(--muted);font-size:16px;margin-bottom:24px}
+.stats{display:flex;gap:24px;margin-top:24px;padding-top:18px;border-top:1px solid var(--bdr)}
+.stats strong{display:block;font-size:20px;color:var(--acc)}.stats span{font-size:12px;color:var(--muted)}
+.box{background:var(--card);border:1px solid var(--bdr);border-radius:20px;padding:26px}
+.inp{width:100%;padding:12px 14px;border:1px solid var(--bdr);border-radius:11px;margin-bottom:10px;font-size:14px;background:var(--bg);color:var(--text)}
+.sec{padding:36px 0}h2{font-size:28px;margin-bottom:6px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--bdr);border-radius:16px;padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+.card small{color:var(--acc);font-weight:600}.card h4{font-size:17px;margin:6px 0}.card p{font-size:13px;color:var(--muted);margin-bottom:14px}
+.price{font-size:19px;font-weight:800;color:var(--acc)}
+.calc{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
+.opt{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border:1px solid var(--bdr);border-radius:12px;margin-bottom:10px;cursor:pointer;background:var(--bg)}
+.opt input{accent-color:var(--acc);width:17px;height:17px;margin-right:10px}
+.sum{background:var(--soft);border:1px solid var(--bdr);border-radius:18px;padding:24px}
+.tot{font-size:34px;font-weight:800;margin:4px 0;color:var(--acc)}
+footer{border-top:1px solid var(--bdr);padding:24px 0;text-align:center;color:var(--muted);font-size:13px;margin-top:20px}
+#msg{position:fixed;bottom:20px;right:20px;background:var(--acc);color:#111;font-weight:600;padding:12px 18px;border-radius:11px;font-size:14px;display:none}
+@media(max-width:850px){.hero,.calc{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}h1{font-size:30px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="logo">ФЛАГМАН<span>.</span></div>
+  <div style="display:flex;align-items:center;gap:16px">
+    <a href="tel:+79247277774" style="color:var(--text);text-decoration:none;font-weight:600;font-size:14px">+7 (924) 727-77-74</a>
+    <a href="#calc" class="btn">Расчёт цены</a>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="tag">пгт Пограничный, ул. Гагарина, 1 · Без очередей</span>
+      <h1>Автосервис, шиномонтаж и автомойка «Флагман»</h1>
+      <p class="sub">Оперативный ремонт ходовой части, замена масел и фильтров, сезонный шиномонтаж и бережная мойка вашего автомобиля.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a href="#calc" class="btn">Рассчитать стоимость</a>
+        <a href="#srv" class="btn btn2">Услуги и цены</a>
+      </div>
+      <div class="stats">
+        <div><strong>3 в 1</strong><span>сервис, шиномонтаж, мойка</span></div>
+        <div><strong>от 30 мин</strong><span>замена масла и диагностика</span></div>
+        <div><strong>Гарантия</strong><span>на выполненные работы</span></div>
+      </div>
+    </div>
+    <div class="box">
+      <h3 style="margin-bottom:4px">Быстрая запись на бокс</h3>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Оставьте номер — мастер перезвонит и согласует удобное время</p>
+      <input id="qName" class="inp" placeholder="Ваше имя и марка авто">
+      <input id="qTel" class="inp" placeholder="+7 (___) ___-__-__">
+      <select id="qSrv" class="inp">
+        <option>Диагностика и ремонт ходовой</option>
+        <option>Замена масла и фильтров</option>
+        <option>Шиномонтаж и балансировка</option>
+        <option>Комплексная автомойка</option>
+      </select>
+      <button class="btn" style="width:100%" onclick="sendQ()">Записаться на сервис</button>
+    </div>
+  </section>
+
+  <section id="srv" class="sec">
+    <h2>Основные направления</h2>
+    <p style="color:var(--muted)">Работаем с легковыми автомобилями, кроссоверами и внедорожниками</p>
+    <div class="grid4">
+      <div class="card"><div><small>Плановое ТО</small><h4>Замена масла и фильтров</h4><p>Экспресс-замена в двигателе, АКПП, проверка технических жидкостей.</p></div><div class="price">от 800 ₽</div></div>
+      <div class="card"><div><small>Ходовая часть</small><h4>Диагностика и ремонт</h4><p>Осмотр подвески, замена стоек, шаровых, колодок и рулевых тяг.</p></div><div class="price">от 600 ₽</div></div>
+      <div class="card"><div><small>Колёса R13–R21</small><h4>Шиномонтаж</h4><p>Переобувка, точная балансировка, ремонт проколов и боковых порезов.</p></div><div class="price">от 1 200 ₽</div></div>
+      <div class="card"><div><small>Чистота авто</small><h4>Автомойка</h4><p>Бесконтактная мойка кузова, уборка салона, чернение резины.</p></div><div class="price">от 500 ₽</div></div>
+    </div>
+  </section>
+
+  <section id="calc" class="sec">
+    <div class="box calc">
+      <div>
+        <h2 style="margin-bottom:4px">Предварительный расчёт</h2>
+        <p style="color:var(--muted);margin-bottom:16px">Отметьте нужные услуги для ориентировочной оценки визита</p>
+        <label class="opt"><span><input type="checkbox" checked data-p="600" onchange="recalc()">Осмотр ходовой части</span><b>600 ₽</b></label>
+        <label class="opt"><span><input type="checkbox" checked data-p="800" onchange="recalc()">Замена масла в ДВС</span><b>800 ₽</b></label>
+        <label class="opt"><span><input type="checkbox" data-p="1400" onchange="recalc()">Комплекс шиномонтажа (4 колеса)</span><b>1 400 ₽</b></label>
+        <label class="opt"><span><input type="checkbox" data-p="700" onchange="recalc()">Мойка кузов + коврики</span><b>700 ₽</b></label>
+        <label class="opt"><span><input type="checkbox" data-p="900" onchange="recalc()">Замена тормозных колодок (ось)</span><b>900 ₽</b></label>
+      </div>
+      <div class="sum">
+        <div style="font-size:12px;color:var(--muted);text-transform:uppercase">Ориентировочно</div>
+        <div id="totP" class="tot">1 400 ₽</div>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:16px">Точную стоимость под вашу модель авто подтвердит мастер по телефону.</p>
+        <button class="btn" style="width:100%" onclick="sendC()">Отправить расчёт мастеру</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Автосервис «Флагман» · пгт Пограничный, ул. Гагарина, 1 · Тел.: +7 (924) 727-77-74</footer>
+<div id="msg"></div>
+
+<script>
+function recalc(){let p=0;document.querySelectorAll('.opt input:checked').forEach(e=>p+=+e.dataset.p);document.getElementById('totP').textContent=p.toLocaleString('ru-RU')+' ₽'}
+function note(txt){const m=document.getElementById('msg');m.textContent=txt;m.style.display='block';setTimeout(()=>m.style.display='none',3500)}
+function sendQ(){const n=document.getElementById('qName').value.trim(),t=document.getElementById('qTel').value.trim();if(!n||!t){note('Укажите имя и телефон для записи');return}note('Заявка принята! Мастер «Флагман» свяжется с вами.')}
+function sendC(){note('Расчёт на '+document.getElementById('totP').textContent+' сформирован! Позвоните: +7 (924) 727-77-74')}
+</script>
+</body>
+</html>
